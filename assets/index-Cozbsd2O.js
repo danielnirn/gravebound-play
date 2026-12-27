@@ -316,12 +316,12 @@ Send the link?`)){r.disabled=!0;try{t.dataset.email===`add`?(await(await a()).ad
       </details>
     </aside>`}():function(){Q&&!as(W,X,!0)&&(Q=!1);let e=y(X,Q),t=(Q?W.hard:W.stars)[X]??0,n=b(X,!t,0,Q),r=[[`Win the battle`,1],[`Nobody falls`,2],[`Win within ${e.par} of your turns`,4]],i=m(X),a=g(X),o=e.waves.flat().find(e=>u[e].boss)??e.waves[0][0],s=function(e,t){if(!e.stars[0]||e.stars[9])return null;let n=Object.keys(e.heroes).length-e.team.length;if(e.team.length<4&&n>0)return{text:`Your team has room for ${4-e.team.length>1?`more heroes`:`one more hero`}.`,label:`Add`,attr:`data-pick-team`};let r=Object.keys(e.heroes).filter(t=>!e.team.includes(t)).sort((e,t)=>H[t].rarity-H[e].rarity)[0],i=[...e.team].sort((e,t)=>H[e].rarity-H[t].rarity)[0];if(r&&i&&H[r].rarity>H[i].rarity&&e.level<=3)return{text:`${H[r].name} is a ${w[H[r].rarity]} hero waiting for a place in your team.`,label:`Change team`,attr:`data-pick-team`};for(let t of e.team)for(let n of O)if(ae(n,e.level)&&!cs(e,t).some(e=>e.slot===n)&&e.relics.some(e=>!e.by&&e.slot===n&&(!pe(e)||pe(e)===t)))return{text:`${H[t].name} can wear a ${oe[n].toLowerCase()} you found.`,label:`Equip`,attr:`data-equip="${n}" data-equip-hero="${t}"`};let a=ts(e,t)?.to;return a?{text:`You have enough ash to reach Warden Level ${a}.`,label:`Level up`,attr:`data-account-level`}:ta(e)?{text:`You finished a daily quest.`,label:`Claim`,attr:`data-go="quests"`}:null}(W,y(g_()).level);return`
     <section class="mobile-home" aria-labelledby="mobile-chapter">
-      ${rp(W)}
       <div class="mobile-home-heading">
         <p>Chapter ${i+1}</p>
         <h2 id="mobile-chapter">${p[i].name}</h2>
         <p class="mobile-current-stage"><span>Stage ${X+1} &middot; ${e.name}${Q?` &middot; Hard`:``}</span><span class="journey-level">Level ${e.level}</span></p>
       </div>
+      ${rp(W)}
       <button class="mobile-battle" data-mobile-map="open"><span>Start battle</span></button>
     </section>
     <div class="journey-map-pane">
