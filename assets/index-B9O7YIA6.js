@@ -141,35 +141,32 @@
       <button class="primary" data-advance>Reveal now</button>
       ${d?`<button data-skip>Skip all</button>`:``}
     </div>
-    <p class="unseen" role="status"></p>`,document.body.append(f),f.showModal();let h=f.querySelector(`.rite-stage`),g=f.querySelector(`.rite-controls`),_=f.querySelector(`[data-pull-progress]`),v=f.querySelector(`[data-advance]`),y=f.querySelector(`[role="status"]`),b=f.querySelector(`canvas`),x=`sealed`,S=()=>{},ee=new Set,C=[],te={3:`#76dfff`,4:`#da97ff`,5:`#ffca63`},ne=0;function w(){clearTimeout(ne),S(),S=()=>{}}function T(e=!1){w(),f.close(),f.remove(),n(e)}function E(){w(),x=`summary`,g.hidden=!0,b.remove(),f.classList.remove(`v2`),f.classList.add(`rite-summary`),h.innerHTML=function(e,t,n){let r=e.filter(e=>m[e.hero].rarity===5).length,a=e.filter(e=>e.isNew).length;return`<div class="summon-results" ${t?`style="${i4(t)}"`:``}>
+    <p class="unseen" role="status"></p>`,document.body.append(f),f.showModal();let h=f.querySelector(`.rite-stage`),g=f.querySelector(`.rite-controls`),_=f.querySelector(`[data-pull-progress]`),v=f.querySelector(`[data-advance]`),y=f.querySelector(`[role="status"]`),b=f.querySelector(`canvas`),x=`sealed`,S=()=>{},ee=new Set,C=[],te={3:`#76dfff`,4:`#da97ff`,5:`#ffca63`},ne=0;function w(){clearTimeout(ne),S(),S=()=>{}}function T(e=!1){w(),f.close(),f.remove(),n(e)}function E(){w(),x=`summary`,g.hidden=!0,b.remove(),f.classList.remove(`v2`),f.classList.add(`rite-summary`),h.innerHTML=function(e,t,n){let r=e.filter(e=>e.isNew).length,a=[5,4,3].map(t=>{let n=e.filter(e=>m[e.hero].rarity===t).length;return n?`<span class="r${t}">${n} ${u[t]}</span>`:``}).join(``);return`<div class="summon-results" ${t?`style="${i4(t)}"`:``}>
     <div class="summon-results-heading">
-      <div>
-        ${t?`<p class="summon-results-banner">${t.name}</p>`:``}
-        <h2 id="summon-results-heading" tabindex="-1">Summon results</h2>
-      </div>
-      <p class="summon-results-counts">
-        <span>${e.length} ${e.length===1?`pull`:`pulls`}</span>
-        ${r?`<span class="result-legend-count">${r} Legendary</span>`:``}
-        ${a?`<span class="result-new-count">${a} new ${a===1?`hero`:`heroes`}</span>`:``}
-      </p>
+      ${t?`<p>${t.name}</p>`:``}
+      <h2 id="summon-results-heading" tabindex="-1">Summon results</h2>
+      <div>${a}${r?`<strong>${r} new</strong>`:``}</div>
     </div>
     <div class="summon-results-scroll" role="region" aria-label="Heroes in pull order" tabindex="0">
+      <ol class="summon-result-grid">
+        ${e.map(e=>{let t=m[e.hero],r=e.spare&&n;return`<li class="summon-result-card r${t.rarity}">
+            <div class="result-portrait">${yg(t.id,192,192)}</div>
+            <div class="result-info summon-result-label">
+              <small>${u[t.rarity]}</small>
+              <h3>${t.name}</h3>
+              ${e.isNew?`<strong>New hero</strong>`:`
+                ${!e.spare&&e.dupes!==void 0?h0(t.id,e.dupes):``}
+                <p ${r?`title="`+e.note+`"`:``}>${r?`Max Echo`:e.note}</p>`}
+            </div>
+          </li>`}).join(``)}
+      </ol>
       ${n?function(e,t){let n=e.filter(e=>e.spare);if(!n.length)return``;let r=0,a=0;for(let{hero:e}of n){let t=m[e].rarity;r+=s[t].pay,a+=yf[t]}let o=[4,5].find(e=>i(e).some(e=>!Sf(t,e))),c=o&&s[o].cost;return`<section class="max-echo" aria-label="Max Echo rewards">
     <div><h3>Max Echo rewards</h3><small>${n.length} extra ${n.length===1?`copy`:`copies`} converted</small></div>
     <strong>+${r} ${r===1?`memory`:`memories`} &middot; +${a.toLocaleString()} ash</strong>
     ${c?`<div class="memory-goal"><small>${t.memories.toLocaleString()} / ${c} &middot; ${o===4?`Epic`:`Legendary`} of your choice</small>
       <progress aria-label="Memories toward a hero" value="${Math.min(c,t.memories)}" max="${c}"></progress></div>`:``}
-    <button data-open-memories>Open Memory Shop</button>
+    <button data-open-memories>Memory Shop</button>
   </section>`}(e,n):``}
-      <ol class="summon-result-grid">
-        ${e.map((e,t)=>{let n=m[e.hero];return`<li class="summon-result-card r${n.rarity}" style="--hero-light:${n.color};--delay:${t%5*38}ms">
-            <div class="summon-result-art" aria-hidden="true"><div class="rite-frame">${a4(n.id)}</div></div>
-            ${e.isNew?`<span class="summon-result-new">New hero</span>`:``}
-            <div class="summon-result-label"><h3>${n.name}</h3>${p(n.rarity)}
-              ${e.isNew?``:`${e.dupes===void 0?``:h0(n.id,e.dupes)}<p>${e.note}</p>`}
-            </div>
-          </li>`}).join(``)}
-      </ol>
     </div>
     <div class="summon-results-footer"><button class="primary" data-close>Continue</button></div>
   </div>`}(e,t===void 0?void 0:al[t],l),f.scrollTop=0,h.querySelector(`#summon-results-heading`).focus({preventScroll:!0})}function re(t,n=!1){x=`open`,ee.add(t);let r=e[t],i=m[r.hero];h.innerHTML=`<div class="toll-star ${n?`instant`:``}" style="--light:${i.color};--gem:${te[i.rarity]}">
