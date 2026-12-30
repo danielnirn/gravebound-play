@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Your code - Gravebound</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="icon-48.png">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { max-width: 420px; margin: 0 auto; padding: max(32px, env(safe-area-inset-top)) 18px 32px; background: #1a0f1b; color: #f4e3cf; font: 1rem/1.5 system-ui, "Segoe UI", sans-serif; text-align: center; }
+    main { padding: 26px 20px; background: #2c1823; border: 2px solid #a36748; border-radius: 16px; }
+    img { display: block; margin: 0 auto 14px; border-radius: 16px; } h1 { margin: 0 0 14px; font-size: 1.5rem; line-height: 1.25; color: #fff0d0; } p { margin: 14px 0 0; color: #e6d0bd; }
+    output { display: block; margin: 0 0 14px; padding: 14px 6px; background: #1a0f1b; border: 1px solid #704330; border-radius: 12px; font: bold clamp(1.7rem, 10vw, 2.4rem)/1.2 Consolas, Menlo, monospace; color: #ffdf8d; -webkit-user-select: all; user-select: all; }
+    button { width: 100%; min-height: 56px; background: #8f2f2b; border: 2px solid #f0b95d; border-radius: 12px; font: bold 1.15rem system-ui, "Segoe UI", sans-serif; color: #fff3d8; cursor: pointer; }
+    button:active { background: #75231f; } button:focus-visible { outline: 3px solid #fff0d0; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+<main>
+  <img src="icon-180.png" width="72" height="72" alt="">
+  <h1>Your Gravebound code</h1>
+  <output id="code"></output>
+  <button id="copy" type="button">Copy code</button>
+  <p id="note" role="status">Then go back to the game and press Paste code.</p>
+</main>
+<script>
+  // The code comes after the # in the email's link. Browsers never send that part to a server.
+  var code = location.hash.slice(1), box = document.getElementById('code'), button = document.getElementById('copy'), note = document.getElementById('note');
+  addEventListener('hashchange', function () { location.reload(); });
+  function select() { getSelection().selectAllChildren(box); }
+  function done() { button.textContent = 'Copied'; note.textContent = 'Go back to the game and press Paste code.'; }
+  function byHand() { select(); try { if (document.execCommand('copy')) return done(); } catch (e) { /* the text stays selected */ } note.textContent = 'Press and hold the code to copy it.'; }
+  if (/^\d{6,10}$/.test(code)) {
+    box.textContent = code;
+    button.onclick = function () { navigator.clipboard ? navigator.clipboard.writeText(code).then(done, byHand) : byHand(); };
+  } else { box.remove(); button.remove(); note.textContent = 'There is no code here. Open the newest email from Gravebound and press Copy code.'; }
+</script>
+</body>
+</html>
