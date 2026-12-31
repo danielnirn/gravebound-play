@@ -11,8 +11,10 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <meta name="apple-mobile-web-app-title" content="Gravebound">
   <link rel="manifest" href="./manifest.webmanifest">
-  <script type="module" crossorigin src="./assets/index-CV2hNCI0.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-_lTWRVoI.css">
+  <!-- Browsers that can install the game open it full screen. iPhones keep a saved web app's progress apart from Safari, so there it stays a page. -->
+  <script>if ("onbeforeinstallprompt" in window) { const m = document.querySelector("link[rel=manifest]"); if (m) m.href = m.href.replace("manifest.webmanifest", "app.webmanifest"); }</script>
+  <script type="module" crossorigin src="./assets/index-tLwyWtE8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DciqimkN.css">
 </head>
 <body><div id="app"></div></body>
 </html>
